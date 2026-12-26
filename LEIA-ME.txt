@@ -1,0 +1,16 @@
+J.A.R.V.I.S. — protótipo móvel v1.0
+
+COMO COLOCAR NO CELULAR
+1. Extraia este ZIP.
+2. Hospede os arquivos em um endereço HTTPS (por exemplo, usando um serviço de hospedagem estática).
+3. Abra o endereço no Google Chrome do Android.
+4. Toque no menu ⋮ e escolha "Instalar app" ou "Adicionar à tela inicial".
+5. Permita o microfone quando o Android/Chrome solicitar.
+
+IMPORTANTE
+- Este é um protótipo PWA, não um APK nativo. Não é possível instalar diretamente pelo arquivo ZIP.
+- O reconhecimento de voz depende do navegador e pode exigir internet.
+- Os comandos disponíveis são locais e limitados: hora, data, YouTube, WhatsApp, Google, clima e abrir ChatGPT.
+- O botão ChatGPT abre o site oficial; a IA ainda não está incorporada dentro do app.
+- Para integrar uma IA diretamente, é necessário um backend seguro e uma chave de API. Nunca coloque uma chave secreta dentro do HTML.
+- Não controla configurações protegidas do Android nem executa ações ocultas.
