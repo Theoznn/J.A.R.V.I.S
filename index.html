@@ -1,84 +1,58 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#071426">
-<meta name="description" content="Assistente pessoal J.A.R.V.I.S.">
-<link rel="manifest" href="manifest.webmanifest">
-<title>J.A.R.V.I.S.</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080808"><link rel="manifest" href="manifest.webmanifest">
+<title>J.A.R.V.I.S. — Assistente</title>
 <style>
-:root{color-scheme:dark;--bg:#06101f;--panel:#0b1d32;--line:#17466a;--cyan:#43d9ff;--muted:#9ab5ca}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 15%,#123b5b 0,#071426 45%,#030914 100%);color:#eaf8ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-header{padding:20px 18px 10px;text-align:center}header small{letter-spacing:.28em;color:var(--cyan);font-size:10px}h1{font-size:28px;letter-spacing:.18em;margin:5px 0 2px}#status{font-size:12px;color:var(--muted)}
-main{max-width:520px;margin:auto;padding:10px 16px 28px}
-.orb-wrap{display:grid;place-items:center;padding:20px 0 18px}
-.orb{width:190px;height:190px;border-radius:50%;border:1px solid #2ca8d8;box-shadow:0 0 22px #0e91c977,inset 0 0 25px #0876a966;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#123d5b 0,#071b30 60%,#06101f 72%)}
-.orb:before,.orb:after{content:"";position:absolute;border-radius:50%;border:1px solid #3bcfff88;inset:10px;animation:spin 12s linear infinite}
-.orb:after{inset:-8px;border-style:dashed;opacity:.55;animation-direction:reverse;animation-duration:25s}
-.orb.listening{box-shadow:0 0 38px #37dfff,inset 0 0 35px #0ba9d9}
-.core{font-size:46px;color:var(--cyan);text-shadow:0 0 18px #32cfff}
+:root{--bg:#070707;--gold:#c49a42;--yellow:#f2cf58;--line:#72551d;--muted:#a99b78;--white:#f5f1e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 38%,#201708 0,#090909 42%,#030303 100%);color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh;overflow-x:hidden}
+.app{max-width:620px;margin:auto;padding:18px 16px 28px;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #614719;padding:10px 2px 16px}
+.brand{font-size:clamp(24px,6vw,34px);font-weight:800;letter-spacing:5px;color:var(--yellow);text-shadow:0 0 18px #c49a4280}.sub{font-size:9px;letter-spacing:3px;color:#c5b995;margin-top:5px}
+.status{font-size:11px;color:var(--yellow);border:1px solid var(--line);padding:8px 10px;border-radius:20px;white-space:nowrap}
+.core-wrap{position:relative;display:grid;place-items:center;height:340px;margin:16px 0 10px}
+.core{width:min(72vw,285px);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;filter:drop-shadow(0 0 18px #d7a52a55)}
+.ring{position:absolute;border-radius:50%;border:1px solid #b9892d88;inset:0;box-shadow:inset 0 0 18px #b9892d22,0 0 15px #b9892d22}
+.ring.r2{inset:10%;border:5px dashed #d6a638;animation:spin 24s linear infinite}
+.ring.r3{inset:19%;border:2px solid #f3ce5a;box-shadow:0 0 20px #f3ce5a88,inset 0 0 20px #f3ce5a44}
+.ring.r4{inset:28%;border:1px solid #c49a42}
+.ring.r5{inset:3%;border:1px dashed #8e6826;animation:spin 35s linear infinite reverse}
+.core-center{width:43%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#38280b 0,#100d07 55%,#050505 75%);border:2px solid var(--yellow);box-shadow:0 0 24px #e6b93caa,inset 0 0 25px #d8a52a55;display:grid;place-items:center;z-index:2}
+.mic{font-size:48px;color:var(--yellow);text-shadow:0 0 20px #f2cf58}
+.core.listening .ring.r2{animation-duration:3s}.core.listening .core-center{box-shadow:0 0 45px #f2cf58,inset 0 0 25px #d8a52a}
 @keyframes spin{to{transform:rotate(360deg)}}
-.clock{text-align:center;font-size:25px;font-variant-numeric:tabular-nums;letter-spacing:.08em}
-.date{text-align:center;color:var(--muted);font-size:12px;margin-top:3px}
-.panel{background:#081a2dcc;border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 8px 25px #0003}
-.panel h2{font-size:12px;letter-spacing:.16em;color:var(--cyan);margin:0 0 10px}
-#log{height:150px;overflow:auto;font-size:13px;line-height:1.5;color:#d9efff}
-.msg{margin:7px 0}.who{color:var(--cyan);font-weight:700}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-button{border:1px solid #23749b;background:linear-gradient(135deg,#0d3552,#0a2037);color:#eafaff;border-radius:12px;padding:13px 10px;font-size:13px;font-weight:650}
-button:active{transform:scale(.98)}button.primary{background:linear-gradient(135deg,#087da7,#075078);border-color:#42d8ff}
-.inputrow{display:flex;gap:8px;margin-top:10px}input{min-width:0;flex:1;background:#04101e;border:1px solid #1b5579;border-radius:10px;color:white;padding:12px;font-size:14px}
-.note{font-size:11px;color:var(--muted);line-height:1.45;margin:10px 2px}
-a{color:var(--cyan)}footer{text-align:center;color:#63869e;font-size:10px;padding:15px}
-</style>
-</head>
-<body>
-<header><small>PERSONAL AI INTERFACE</small><h1>J.A.R.V.I.S.</h1><div id="status">SISTEMA INICIALIZADO</div></header>
-<main>
-<div class="orb-wrap"><div class="orb" id="orb"><div class="core">✧</div></div></div>
-<div class="clock" id="clock">--:--:--</div><div class="date" id="date"></div>
-<section class="panel"><h2>TERMINAL DE COMANDO</h2><div id="log" aria-live="polite"><div class="msg"><span class="who">JARVIS:</span> Sistemas locais prontos. Como posso ajudar?</div></div>
-<div class="inputrow"><input id="command" placeholder="Digite um comando..." autocomplete="off"><button class="primary" id="send">ENVIAR</button></div></section>
-<section class="panel"><h2>CONTROLES RÁPIDOS</h2><div class="controls">
-<button class="primary" id="listen">🎙 FALAR COM JARVIS</button><button id="speak">🔊 REPETIR STATUS</button>
-<button id="apps">▦ APLICATIVOS</button><button id="ai">🧠 ABRIR CHATGPT</button>
-<button id="weather">☁ CLIMA</button><button id="help">⌘ AJUDA</button>
-</div></section>
-<p class="note">Este protótipo executa comandos locais compatíveis com o navegador. Para uma IA generativa integrada, será necessário conectar um serviço de IA com segurança; não coloque senhas ou chaves privadas neste aplicativo.</p>
-<footer>J.A.R.V.I.S. • ASSISTENTE PESSOAL • VERSÃO 1.0</footer>
+.tag{position:absolute;bottom:0;color:var(--muted);font-size:10px;letter-spacing:3px}
+.panel{border:1px solid var(--line);border-radius:16px;padding:17px;background:linear-gradient(135deg,#17120aee,#080808ee);box-shadow:0 0 20px #000;margin:10px 0}
+.greeting{font-size:18px;line-height:1.5}.gold{color:var(--yellow);font-weight:700}.hint{font-size:12px;color:#b9ad91;margin-top:7px}
+.controls{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+button{background:linear-gradient(145deg,#17130b,#080808);color:var(--yellow);border:1px solid #8d6929;border-radius:12px;padding:14px 10px;font-size:13px;letter-spacing:.4px;min-height:48px}
+button:active{background:#35260c;transform:scale(.98)}button.primary{grid-column:1/-1;background:linear-gradient(90deg,#3a2a0c,#171006);font-weight:bold}
+input{width:100%;margin-top:12px;background:#050505;color:white;border:1px solid #765a25;border-radius:10px;padding:14px;font-size:15px;outline:none}
+footer{text-align:center;color:#776b50;font-size:10px;margin-top:auto;padding-top:18px}
+@media(min-width:500px){.core-wrap{height:390px}}
+</style></head>
+<body><main class="app">
+<header><div><div class="brand">J.A.R.V.I.S.</div><div class="sub">SISTEMA DE ASSISTÊNCIA PESSOAL</div></div><div class="status" id="status">● ONLINE</div></header>
+<section class="core-wrap"><div class="core" id="core"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div><div class="ring r5"></div><div class="core-center"><div class="mic">⌁</div></div></div><div class="tag">NÚCLEO DE INTELIGÊNCIA</div></section>
+<section class="panel"><div class="greeting" id="reply">Boa noite. <span class="gold">Sistemas prontos.</span><br>Como posso ajudar?</div><div class="hint" id="hint">Personalidade: cortês, objetiva e discretamente espirituosa.</div></section>
+<div class="controls"><button class="primary" id="listen">🎙 FALAR COM J.A.R.V.I.S.</button><button id="time">HORAS</button><button id="date">DATA</button><button id="youtube">YOUTUBE</button><button id="google">PESQUISAR</button></div>
+<input id="command" placeholder="Digite um comando..." autocomplete="off"><button id="send" style="margin-top:8px">ENVIAR COMANDO</button>
+<footer>J.A.R.V.I.S. 2.0 • Assistente experimental para navegador</footer>
 </main>
 <script>
-const $=id=>document.getElementById(id);
-const log=$('log'), status=$('status'), orb=$('orb');
-function add(who,msg){const d=document.createElement('div');d.className='msg';const s=document.createElement('span');s.className='who';s.textContent=who+': ';d.append(s,document.createTextNode(msg));log.append(d);log.scrollTop=log.scrollHeight}
-function say(t){if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=.96;speechSynthesis.speak(u)}}
-function reply(t,voice=true){add('JARVIS',t);status.textContent='PRONTO PARA NOVO COMANDO';if(voice)say(t)}
-function tick(){const n=new Date();$('clock').textContent=n.toLocaleTimeString('pt-BR');$('date').textContent=n.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'})}
-tick();setInterval(tick,1000);
-function run(raw){const c=raw.trim().toLowerCase();if(!c)return;add('VOCÊ',raw);
-if(/^(oi|olá|ola|bom dia|boa tarde|boa noite)/.test(c)){reply('Olá. Estou operacional e pronto para ajudar.');return}
-if(c.includes('hora')){reply('Agora são '+new Date().toLocaleTimeString('pt-BR')+'.');return}
-if(c.includes('data')||c.includes('dia é')){reply('Hoje é '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'.');return}
-if(c.includes('ajuda')||c.includes('comandos')){help();return}
-if(c.includes('youtube')){reply('Abrindo YouTube.');location.href='https://m.youtube.com';return}
-if(c.includes('whatsapp')){reply('Abrindo WhatsApp.');location.href='https://wa.me/';return}
-if(c.includes('google')||c.includes('pesquisar')){const q=raw.replace(/.*(google|pesquisar)/i,'').trim();reply('Abrindo a pesquisa.');location.href='https://www.google.com/search?q='+encodeURIComponent(q||'');return}
-if(c.includes('chatgpt')||c.includes('inteligência artificial')||c.includes('inteligencia artificial')){reply('Abrindo o ChatGPT para uma conversa com inteligência artificial.');location.href='https://chatgpt.com';return}
-if(c.includes('clima')||c.includes('tempo')){reply('Vou abrir a previsão do tempo para sua região.');location.href='https://www.google.com/search?q=clima+agora';return}
-if(c.includes('configurações')||c.includes('configuracoes')){reply('As configurações do Android precisam ser abertas manualmente neste protótipo.');return}
-reply('Esse comando ainda não está configurado. Diga ajuda para ver o que consigo fazer ou abra o ChatGPT para perguntas mais avançadas.');
-}
-function help(){reply('Posso informar hora e data, abrir YouTube, WhatsApp, Google, previsão do tempo e ChatGPT. Experimente dizer: que horas são, abrir YouTube ou pesquisar futebol.',false)}
-$('send').onclick=()=>{run($('command').value);$('command').value=''};
-$('command').addEventListener('keydown',e=>{if(e.key==='Enter')$('send').click()});
-$('listen').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){reply('O reconhecimento de voz não está disponível neste navegador. Tente usar o Chrome atualizado.',false);return}
-const r=new SR();r.lang='pt-BR';r.interimResults=false;r.maxAlternatives=1;orb.classList.add('listening');status.textContent='ESCUTANDO...';r.onresult=e=>run(e.results[0][0].transcript);r.onerror=()=>reply('Não consegui reconhecer. Tente novamente.',false);r.onend=()=>{orb.classList.remove('listening');status.textContent='PRONTO PARA NOVO COMANDO'};r.start()};
-$('speak').onclick=()=>say('Sistemas locais operacionais. Horário atual: '+new Date().toLocaleTimeString('pt-BR'));
-$('apps').onclick=()=>reply('Use os comandos: abrir YouTube, abrir WhatsApp ou abrir ChatGPT.');
-$('ai').onclick=()=>{reply('Abrindo ChatGPT.');location.href='https://chatgpt.com'};
-$('weather').onclick=()=>{reply('Abrindo a previsão do tempo.');location.href='https://www.google.com/search?q=clima+agora'};
-$('help').onclick=help;
+const $=id=>document.getElementById(id), core=$('core');
+function speak(t){$('reply').textContent=t;if(!('speechSynthesis'in window))return; speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=.91;u.pitch=.82;u.volume=1;let voices=speechSynthesis.getVoices();let v=voices.find(x=>x.lang.toLowerCase().startsWith('pt-br'))||voices.find(x=>x.lang.toLowerCase().startsWith('pt'));if(v)u.voice=v;speechSynthesis.speak(u)}
+function run(raw){let c=raw.toLowerCase().trim();if(!c)return; if(c.includes('hora')){speak('São '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.');}
+else if(c.includes('data')){speak('Hoje é '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'.');}
+else if(c.includes('youtube')){speak('Abrindo o YouTube.');window.open('https://m.youtube.com','_blank');}
+else if(c.includes('google')||c.includes('pesquisar')||c.includes('buscar')){speak('Certo. Abrindo a pesquisa.');window.open('https://www.google.com','_blank');}
+else if(c.includes('olá')||c.includes('oi')||c.includes('bom dia')||c.includes('boa noite')){speak('Saudações. Estou operacional e à sua disposição.');}
+else if(c.includes('quem é você')||c.includes('seu nome')){speak('Sou o J.A.R.V.I.S., seu assistente digital. Minha função é ajudar com clareza, discrição e eficiência.');}
+else if(c.includes('obrigado')||c.includes('valeu')){speak('Sempre às ordens.');}
+else{speak('Comando recebido. Ainda não tenho uma inteligência artificial conectada para interpretar qualquer solicitação, mas posso executar os comandos disponíveis.');}}
+$('listen').onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){speak('O reconhecimento de voz não está disponível neste navegador. Tente usar o Chrome.');return;}let r=new SR();r.lang='pt-BR';r.interimResults=false;core.classList.add('listening');$('status').textContent='● OUVINDO';r.onresult=e=>run(e.results[0][0].transcript);r.onerror=()=>speak('Não consegui reconhecer. Poderia repetir?');r.onend=()=>{core.classList.remove('listening');$('status').textContent='● ONLINE'};r.start();};
+$('send').onclick=()=>{run($('command').value);$('command').value=''};$('command').addEventListener('keydown',e=>{if(e.key==='Enter')$('send').click()});
+$('time').onclick=()=>run('hora');$('date').onclick=()=>run('data');$('youtube').onclick=()=>run('youtube');$('google').onclick=()=>run('pesquisar');
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script>
-</body></html>
+</script></body></html>
